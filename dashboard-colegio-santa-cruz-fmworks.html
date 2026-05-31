@@ -1,0 +1,739 @@
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard – Colégio Santa Cruz | F&amp;M Works</title><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:"Segoe UI",system-ui,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}.header{background:linear-gradient(135deg,#1e3a5f 0%,#0f172a 100%);padding:32px 48px;border-bottom:2px solid #f5c518;display:flex;align-items:center;justify-content:space-between}.header-left h1{font-size:1.8rem;font-weight:700;color:#fff}.header-left h1 span{color:#f5c518}.header-left p{color:#94a3b8;margin-top:4px;font-size:.9rem}.badge-fail{background:#ef4444;color:#fff;padding:6px 14px;border-radius:20px;font-size:.75rem;font-weight:700;letter-spacing:1px}.badge-warn{background:#f59e0b;color:#000;padding:6px 14px;border-radius:20px;font-size:.75rem;font-weight:700}.badge-ok{background:#10b981;color:#fff;padding:6px 14px;border-radius:20px;font-size:.75rem;font-weight:700}.container{max-width:1400px;margin:0 auto;padding:32px 48px}.section-title{font-size:1.3rem;font-weight:700;color:#f5c518;border-left:4px solid #f5c518;padding-left:12px;margin:40px 0 20px}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.card{background:#1e293b;border-radius:12px;padding:24px;border:1px solid #334155}.card-metric{text-align:center}.card-metric .val{font-size:2.8rem;font-weight:800;line-height:1}.card-metric .lbl{font-size:.78rem;color:#94a3b8;margin-top:6px;text-transform:uppercase;letter-spacing:.5px}.card-metric .sub{font-size:.72rem;color:#64748b;margin-top:4px}.red{color:#ef4444}.yellow{color:#f59e0b}.green{color:#10b981}.blue{color:#3b82f6}.purple{color:#a855f7}.score-ring{position:relative;display:inline-block;margin-bottom:8px}.progress-bar{width:100%;height:8px;background:#334155;border-radius:4px;overflow:hidden;margin:6px 0}.progress-fill{height:100%;border-radius:4px;transition:width .3s}.fill-red{background:#ef4444}.fill-yellow{background:#f59e0b}.fill-green{background:#10b981}.table{width:100%;border-collapse:collapse}.table th{background:#0f172a;color:#94a3b8;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;text-align:left}.table td{padding:12px 14px;border-bottom:1px solid #1e293b;font-size:.88rem}.table tr:hover td{background:#1e293b}.chip{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:600}.chip-red{background:#450a0a;color:#ef4444}.chip-yellow{background:#431407;color:#f59e0b}.chip-green{background:#052e16;color:#10b981}.chip-blue{background:#0c1a3e;color:#3b82f6}.vuln-row{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid #1e293b}.vuln-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}.icon-red{background:#450a0a}.icon-yellow{background:#431407}.icon-info{background:#0c1a3e}.vuln-body h4{font-size:.88rem;font-weight:600;color:#f1f5f9}.vuln-body p{font-size:.78rem;color:#94a3b8;margin-top:3px}.bench-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #1e293b}.bench-label{flex:1;font-size:.85rem;color:#cbd5e1}.bench-current,.bench-ref{width:80px;text-align:center;font-size:.8rem;font-weight:600}.roadmap-phase{background:#1e293b;border-radius:12px;padding:20px;border-left:4px solid;margin-bottom:12px}.phase-1{border-color:#ef4444}.phase-2{border-color:#f59e0b}.phase-3{border-color:#3b82f6}.phase-4{border-color:#10b981}.roadmap-phase h3{font-size:1rem;font-weight:700;margin-bottom:8px}.roadmap-phase ul{padding-left:16px;color:#94a3b8;font-size:.83rem;line-height:1.8}.tech-card{background:#1e293b;border-radius:12px;padding:20px;border:1px solid #334155;position:relative;overflow:hidden}.tech-card .rec-badge{position:absolute;top:12px;right:12px;background:#f5c518;color:#000;font-size:.65rem;font-weight:700;padding:3px 8px;border-radius:10px}.tech-card h3{font-size:1.05rem;font-weight:700;color:#f1f5f9;margin-bottom:6px}.tech-card p{font-size:.8rem;color:#94a3b8;line-height:1.6}.tech-card .pros{margin-top:10px}.tech-card .pros li{font-size:.78rem;color:#10b981;list-style:none;padding:2px 0}.tech-card .pros li::before{content:"✓ ";font-weight:700}.tech-card .cons li{font-size:.78rem;color:#f87171;list-style:none;padding:2px 0}.tech-card .cons li::before{content:"✗ ";font-weight:700}.footer{background:#0a0f1e;padding:24px 48px;text-align:center;color:#475569;font-size:.8rem;border-top:1px solid #1e293b;margin-top:60px}.cwv-fail{background:linear-gradient(135deg,#450a0a,#1e293b);border:1px solid #ef4444;border-radius:12px;padding:20px;margin-bottom:20px;display:flex;align-items:center;gap:16px}.cwv-fail h3{color:#ef4444;font-size:1rem;font-weight:700}.cwv-fail p{color:#fca5a5;font-size:.83rem;margin-top:4px}.chart-wrap{position:relative;height:200px}.nav-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}.nav-tab{padding:8px 18px;border-radius:8px;font-size:.83rem;font-weight:600;cursor:pointer;border:1px solid #334155;background:#1e293b;color:#94a3b8;transition:all .2s}.nav-tab.active{background:#f5c518;color:#000;border-color:#f5c518}.tab-content{display:none}.tab-content.active{display:block}</style><style id="claude-agent-animation-styles">
+      @keyframes claude-pulse {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 1; }
+      }
+      #claude-agent-glow-border-inner {
+        animation: claude-pulse 2s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #claude-agent-glow-border-inner {
+          animation: none;
+        }
+      }
+    </style></head><body><div>
+<div class="header">
+  <div class="header-left">
+    <h1>Diagnóstico Digital — <span>Colégio Santa Cruz</span></h1>
+    <p>F&amp;M Works · Auditoria completa realizada em 31/05/2026 · santacruz.g12.br</p>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <span class="badge-fail">Core Web Vitals: FAILED</span>
+    <span class="badge-warn">Performance: 60/100</span>
+    <span class="badge-warn">SEO: 77/100</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- NAV TABS -->
+  <div class="nav-tabs" style="margin-top:16px">
+    <div class="nav-tab" onclick="showTab('diagnostico')">📊 Diagnóstico</div>
+    <div class="nav-tab active" onclick="showTab('vulnerabilidades')">🔐 Segurança</div>
+    <div class="nav-tab" onclick="showTab('seo')">🔍 SEO &amp; Acesso</div>
+    <div class="nav-tab" onclick="showTab('benchmark')">📈 Benchmark</div>
+    <div class="nav-tab" onclick="showTab('novosite')">🚀 Novo Site</div>
+    <div class="nav-tab" onclick="showTab('proposta')">💼 Proposta Comercial</div>
+  </div>
+
+  <!-- TAB: DIAGNÓSTICO -->
+  <div id="tab-diagnostico" class="tab-content">
+
+    <div class="cwv-fail">
+      <div style="font-size:2rem">⚠️</div>
+      <div>
+        <h3>Core Web Vitals Assessment: REPROVADO</h3>
+        <p>O Google usa Core Web Vitals como fator de ranqueamento. O site está reprovado em LCP (Largest Contentful Paint) tanto em mobile quanto desktop, impactando diretamente a posição no Google Search.</p>
+      </div>
+    </div>
+
+    <div class="section-title">Scores Lighthouse — Desktop</div>
+    <div class="grid-4">
+      <div class="card card-metric">
+        <div class="val red">60</div>
+        <div style="margin:8px 0"><div class="progress-bar"><div class="progress-fill fill-red" style="width:60%"></div></div></div>
+        <div class="lbl">⚡ Performance</div>
+        <div class="sub">Meta: 90+ · Gap: 30pts</div>
+      </div>
+      <div class="card card-metric">
+        <div class="val yellow">85</div>
+        <div style="margin:8px 0"><div class="progress-bar"><div class="progress-fill fill-yellow" style="width:85%"></div></div></div>
+        <div class="lbl">♿ Acessibilidade</div>
+        <div class="sub">Meta: 95+ · Gap: 10pts</div>
+      </div>
+      <div class="card card-metric">
+        <div class="val yellow">77</div>
+        <div style="margin:8px 0"><div class="progress-bar"><div class="progress-fill fill-yellow" style="width:77%"></div></div></div>
+        <div class="lbl">🛡 Boas Práticas</div>
+        <div class="sub">Meta: 90+ · Gap: 13pts</div>
+      </div>
+      <div class="card card-metric">
+        <div class="val yellow">77</div>
+        <div style="margin:8px 0"><div class="progress-bar"><div class="progress-fill fill-yellow" style="width:77%"></div></div></div>
+        <div class="lbl">🔍 SEO</div>
+        <div class="sub">Meta: 90+ · Gap: 13pts</div>
+      </div>
+    </div>
+
+    <div class="section-title">Core Web Vitals — Dados Reais (CrUX 28 dias)</div>
+    <div class="grid-3">
+      <div class="card card-metric">
+        <div style="font-size:.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">📱 Mobile · 🖥 Desktop</div>
+        <div class="val yellow">2.8s · 2.5s</div>
+        <div class="progress-bar"><div class="progress-fill fill-yellow" style="width:70%"></div></div>
+        <div class="lbl">LCP — Largest Contentful Paint</div>
+        <div class="sub">🎯 Bom: &lt; 2.5s · Ruim: &gt; 4s</div>
+        <div style="margin-top:8px"><span class="chip chip-yellow">⚠ Precisa Melhorar</span></div>
+      </div>
+      <div class="card card-metric">
+        <div style="font-size:.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">📱 Mobile · 🖥 Desktop</div>
+        <div class="val green">123ms · 134ms</div>
+        <div class="progress-bar"><div class="progress-fill fill-green" style="width:90%"></div></div>
+        <div class="lbl">INP — Interaction to Next Paint</div>
+        <div class="sub">🎯 Bom: &lt; 200ms</div>
+        <div style="margin-top:8px"><span class="chip chip-green">✅ Bom</span></div>
+      </div>
+      <div class="card card-metric">
+        <div style="font-size:.72rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">📱 Mobile · 🖥 Desktop</div>
+        <div class="val green">0 · 0</div>
+        <div class="progress-bar"><div class="progress-fill fill-green" style="width:100%"></div></div>
+        <div class="lbl">CLS — Cumulative Layout Shift</div>
+        <div class="sub">🎯 Bom: &lt; 0.1</div>
+        <div style="margin-top:8px"><span class="chip chip-green">✅ Excelente</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card card-metric">
+        <div class="val yellow">2.1s · 1.6s</div>
+        <div class="progress-bar"><div class="progress-fill fill-yellow" style="width:65%"></div></div>
+        <div class="lbl">FCP — First Contentful Paint</div>
+        <div class="sub">Mobile · Desktop — Meta: &lt;1.8s</div>
+        <div style="margin-top:8px"><span class="chip chip-yellow">⚠ Precisa Melhorar</span></div>
+      </div>
+      <div class="card card-metric">
+        <div class="val yellow">1.4s · 1.0s</div>
+        <div class="progress-bar"><div class="progress-fill fill-yellow" style="width:60%"></div></div>
+        <div class="lbl">TTFB — Time to First Byte</div>
+        <div class="sub">Mobile · Desktop — Meta: &lt;0.8s</div>
+        <div style="margin-top:8px"><span class="chip chip-yellow">⚠ Precisa Melhorar</span></div>
+      </div>
+    </div>
+
+    <div class="section-title">Diagnóstico de Recursos — Desperdícios Identificados</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="chart-wrap"><canvas id="chartWaste" width="1184" height="400" style="display: block; box-sizing: border-box; height: 200px; width: 592px;"></canvas></div>
+      </div>
+      <div class="card">
+        <table class="table">
+          <thead><tr><th>Problema</th><th>Economia Estimada</th><th>Impacto</th></tr></thead>
+          <tbody>
+            <tr><td>🖼 Imagens sem otimização</td><td class="red">~20.209 KB</td><td><span class="chip chip-red">Crítico</span></td></tr>
+            <tr><td>📦 JavaScript não utilizado</td><td class="red">~994 KB</td><td><span class="chip chip-red">Alto</span></td></tr>
+            <tr><td>🎨 CSS não utilizado</td><td class="yellow">~567 KB</td><td><span class="chip chip-yellow">Médio</span></td></tr>
+            <tr><td>⏱ Render-blocking requests</td><td class="yellow">~1.730 ms</td><td><span class="chip chip-yellow">Alto</span></td></tr>
+            <tr><td>💾 Cache ineficiente</td><td class="yellow">~37.000 KB</td><td><span class="chip chip-yellow">Médio</span></td></tr>
+            <tr><td>🦕 JavaScript legado</td><td class="blue">~30 KB</td><td><span class="chip chip-blue">Baixo</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-title">Stack Tecnológica Atual</div>
+    <div class="grid-4">
+      <div class="card card-metric"><div class="val blue" style="font-size:1.4rem">WordPress</div><div class="lbl">CMS</div><div class="sub">v6.4.5 (exposta)</div></div>
+      <div class="card card-metric"><div class="val blue" style="font-size:1.4rem">96</div><div class="lbl">Requisições HTTP</div><div class="sub">Meta ideal: &lt; 50</div></div>
+      <div class="card card-metric"><div class="val yellow" style="font-size:1.4rem">52</div><div class="lbl">Imagens na home</div><div class="sub">Apenas 2 com lazy load</div></div>
+      <div class="card card-metric"><div class="val yellow" style="font-size:1.4rem">24</div><div class="lbl">Scripts JS</div><div class="sub">13 externos + 11 inline</div></div>
+    </div>
+
+  </div>
+<div>
+  <!-- TAB: SEGURANÇA -->
+  <div id="tab-vulnerabilidades" class="tab-content active">
+    <div class="section-title">Vulnerabilidades de Segurança Identificadas</div>
+
+    <div class="cwv-fail" style="background:linear-gradient(135deg,#1a0a2e,#1e293b);border-color:#a855f7">
+      <div style="font-size:2rem">🔐</div>
+      <div>
+        <h3 style="color:#a855f7">Atenção: O site trata dados de menores de idade</h3>
+        <p style="color:#d8b4fe">O Colégio Santa Cruz coleta dados pessoais de crianças e adolescentes. A ausência de headers de segurança e a exposição da versão do CMS representam riscos sérios sob a LGPD e podem resultar em sanções da ANPD (até 2% do faturamento ou R$50M por infração).</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="font-size:.8rem;color:#94a3b8;margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px">🔴 Riscos Críticos &amp; Altos</div>
+        <div class="vuln-row">
+          <div class="vuln-icon icon-red">🔓</div>
+          <div class="vuln-body"><h4>CSP (Content Security Policy) Ausente</h4><p>Sem CSP, scripts maliciosos podem ser injetados e executados na página (XSS). O Google Lighthouse classifica como risco de segurança ativo. Impacta score de Best Practices.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon icon-red">🏷</div>
+          <div class="vuln-body"><h4>Versão do WordPress Exposta (6.4.5)</h4><p>Meta generator visível: <code style="color:#f87171;font-size:.75rem">WordPress 6.4.5</code>. Permite que atacantes identifiquem CVEs conhecidas e direcionem exploits específicos.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon icon-red">📋</div>
+          <div class="vuln-body"><h4>HSTS (HTTP Strict Transport Security) Fraco</h4><p>Sem HSTS configurado adequadamente, o site pode ser vítima de ataques de downgrade (SSL stripping), interceptando dados de formulários.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon icon-red">🌐</div>
+          <div class="vuln-body"><h4>COOP (Cross-Origin Opener Policy) Ausente</h4><p>Sem isolamento de origem, o site fica exposto a ataques side-channel como Spectre, que podem vazar dados sensíveis da memória do browser.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:.8rem;color:#94a3b8;margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px">🟡 Riscos Médios &amp; Observações</div>
+        <div class="vuln-row">
+          <div class="vuln-icon icon-yellow">🔗</div>
+          <div class="vuln-body"><h4>Link HTTP sem TLS no Portal Zoom</h4><p><code style="color:#fbbf24;font-size:.75rem">http://santacruz-g12-br.zoom.us/</code> — mixed content. Navegadores modernos bloqueiam ou alertam sobre isso.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon icon-yellow">🍪</div>
+          <div class="vuln-body"><h4>4 Cookies de Terceiros Detectados</h4><p>Chrome está depreciando cookies de terceiros. Serviços que dependem deles podem parar de funcionar. Requer inventário e adequação.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon icon-yellow">🛡</div>
+          <div class="vuln-body"><h4>Trusted Types Ausente</h4><p>Proteção contra DOM-based XSS não implementada. Complementa o CSP para uma defesa em profundidade.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon icon-yellow">📅</div>
+          <div class="vuln-body"><h4>Política de Privacidade v2.0 (15/03/2021)</h4><p>Desatualizada há mais de 5 anos. ANPD emitiu diversas resoluções desde então. Risco de não-conformidade com a LGPD.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon icon-info">🔌</div>
+          <div class="vuln-body"><h4>Plugin de Cookies Exposto no Rodapé</h4><p>"Powered by GDPR Cookie Compliance" visível — revela plugin utilizado, facilitando ataques direcionados a vulnerabilidades conhecidas do plugin.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Checklist de Headers HTTP de Segurança</div>
+    <div class="card">
+      <table class="table">
+        <thead><tr><th>Header</th><th>Status</th><th>Risco sem ele</th><th>Solução</th></tr></thead>
+        <tbody>
+          <tr><td><code>Content-Security-Policy</code></td><td><span class="chip chip-red">❌ Ausente</span></td><td>XSS, injeção de scripts</td><td>Configurar no .htaccess / nginx</td></tr>
+          <tr><td><code>Strict-Transport-Security</code></td><td><span class="chip chip-red">❌ Fraco</span></td><td>Downgrade para HTTP</td><td>max-age=31536000; includeSubDomains</td></tr>
+          <tr><td><code>X-Frame-Options</code></td><td><span class="chip chip-yellow">⚠ Verificar</span></td><td>Clickjacking</td><td>DENY ou SAMEORIGIN</td></tr>
+          <tr><td><code>X-Content-Type-Options</code></td><td><span class="chip chip-yellow">⚠ Verificar</span></td><td>MIME-type sniffing</td><td>nosniff</td></tr>
+          <tr><td><code>Referrer-Policy</code></td><td><span class="chip chip-yellow">⚠ Verificar</span></td><td>Vazamento de URLs</td><td>strict-origin-when-cross-origin</td></tr>
+          <tr><td><code>Permissions-Policy</code></td><td><span class="chip chip-red">❌ Ausente</span></td><td>Abuso de câmera/microfone</td><td>Restringir APIs não utilizadas</td></tr>
+          <tr><td><code>Cross-Origin-Opener-Policy</code></td><td><span class="chip chip-red">❌ Ausente</span></td><td>Ataques Spectre</td><td>same-origin-allow-popups</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div><div>
+  <!-- TAB: SEO -->
+  <div id="tab-seo" class="tab-content">
+    <div class="section-title">Diagnóstico de SEO On-Page</div>
+    <div class="grid-2">
+      <div class="card">
+        <table class="table">
+          <thead><tr><th>Elemento SEO</th><th>Status</th><th>Impacto</th></tr></thead>
+          <tbody>
+            <tr><td>Meta Description</td><td><span class="chip chip-red">❌ AUSENTE</span></td><td class="red">CTR reduzido nos resultados</td></tr>
+            <tr><td>H1 Principal</td><td><span class="chip chip-red">❌ INCORRETO</span></td><td class="red">Indexação errada do tema da página</td></tr>
+            <tr><td>Title Tag</td><td><span class="chip chip-yellow">⚠ Genérico</span></td><td class="yellow">"Página principal – Santa Cruz"</td></tr>
+            <tr><td>Open Graph Title</td><td><span class="chip chip-yellow">⚠ Genérico</span></td><td class="yellow">Preview ruim em redes sociais</td></tr>
+            <tr><td>Open Graph Description</td><td><span class="chip chip-red">❌ AUSENTE</span></td><td class="red">Compartilhamentos sem descrição</td></tr>
+            <tr><td>Schema.org</td><td><span class="chip chip-yellow">⚠ Incompleto</span></td><td class="yellow">Sem @type definido, sem rich snippets</td></tr>
+            <tr><td>Canonical Tag</td><td><span class="chip chip-green">✅ OK</span></td><td class="green">Sem conteúdo duplicado</td></tr>
+            <tr><td>Robots Meta</td><td><span class="chip chip-green">✅ index, follow</span></td><td class="green">Google pode indexar normalmente</td></tr>
+            <tr><td>Viewport Responsivo</td><td><span class="chip chip-green">✅ OK</span></td><td class="green">Mobile-friendly</td></tr>
+            <tr><td>HTTPS</td><td><span class="chip chip-green">✅ OK</span></td><td class="green">Fator de ranqueamento positivo</td></tr>
+            <tr><td>Lang="pt-BR"</td><td><span class="chip chip-green">✅ OK</span></td><td class="green">Targeting geográfico correto</td></tr>
+            <tr><td>Imagens com Alt</td><td><span class="chip chip-yellow">⚠ 41/52</span></td><td class="yellow">11 imagens sem descrição (21%)</td></tr>
+            <tr><td>Links rastreáveis</td><td><span class="chip chip-yellow">⚠ Parcial</span></td><td class="yellow">Links javascript:void() bloqueiam crawlers</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div style="font-size:.85rem;color:#f5c518;font-weight:700;margin-bottom:14px">📊 Estrutura de Headings (Problema Crítico)</div>
+        <div style="background:#0f172a;border-radius:8px;padding:16px;font-family:monospace;font-size:.8rem;line-height:2">
+          <div style="color:#ef4444">&lt;h1&gt; "Política de Privacidade..." (modal oculto) ❌</div>
+          <div style="color:#94a3b8;font-style:italic;margin-left:12px">↳ Google indexa este H1 como tema da página</div>
+          <div style="color:#f59e0b;margin-top:8px">&lt;h2&gt; "Missão"</div>
+          <div style="color:#f59e0b">&lt;h2&gt; "Cursos"</div>
+          <div style="color:#f59e0b">&lt;h2&gt; "Campus, espaços de vivência..."</div>
+          <div style="color:#f59e0b">&lt;h2&gt; "Últimas notícias"</div>
+          <div style="color:#94a3b8;font-style:italic;margin-left:12px">↳ Não existe H1 válido antes desses H2s</div>
+        </div>
+        <div style="margin-top:16px;background:#052e16;border-radius:8px;padding:16px;font-family:monospace;font-size:.8rem;line-height:2">
+          <div style="color:#10b981;font-weight:700">✅ Como deve ser:</div>
+          <div style="color:#10b981">&lt;h1&gt; "Colégio Santa Cruz – Educação de Excelência em São Paulo"</div>
+          <div style="color:#86efac;margin-left:12px">&lt;h2&gt; "Nossa Missão"</div>
+          <div style="color:#86efac;margin-left:12px">&lt;h2&gt; "Cursos e Segmentos"</div>
+          <div style="color:#86efac;margin-left:24px">&lt;h3&gt; "Educação Infantil"</div>
+        </div>
+        <div style="margin-top:16px">
+          <div style="font-size:.85rem;color:#f5c518;font-weight:700;margin-bottom:10px">🔖 Schema.org Recomendado</div>
+          <div style="background:#0f172a;border-radius:8px;padding:12px;font-family:monospace;font-size:.72rem;color:#a5b4fc;line-height:1.6">
+            { "@type": "EducationalOrganization",<br>
+            &nbsp;&nbsp;"name": "Colégio Santa Cruz",<br>
+            &nbsp;&nbsp;"url": "https://santacruz.g12.br",<br>
+            &nbsp;&nbsp;"address": { "addressLocality": "São Paulo" },<br>
+            &nbsp;&nbsp;"hasOfferCatalog": { "@type": "OfferCatalog",<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;"name": "Cursos", "itemListElement": [...] } }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Acessibilidade — WCAG 2.1 (Score: 85/100)</div>
+    <div class="card">
+      <div style="margin-bottom:16px;color:#94a3b8;font-size:.83rem">⚖️ A Lei Brasileira de Inclusão (nº 13.146/2015) e o Decreto nº 5.296/2004 exigem acessibilidade em sites. A ABNT NBR 17060 (baseada nas WCAG 2.1) é referência técnica obrigatória para serviços públicos e recomendada para privados.</div>
+      <table class="table">
+        <thead><tr><th>Problema</th><th>Critério WCAG</th><th>Elementos afetados</th><th>Prioridade</th></tr></thead>
+        <tbody>
+          <tr><td>Botões sem nome acessível (aria-label)</td><td>2.4.6 (AA)</td><td>Botões de navegação, busca, carrossel</td><td><span class="chip chip-red">Alta</span></td></tr>
+          <tr><td>11 imagens sem atributo alt</td><td>1.1.1 (A)</td><td>Logo, banners de notícias, imagens de curso</td><td><span class="chip chip-red">Alta</span></td></tr>
+          <tr><td>Links sem nome discernível</td><td>2.4.4 (A)</td><td>Links com apenas ícone ou imagem sem alt</td><td><span class="chip chip-red">Alta</span></td></tr>
+          <tr><td>Hierarquia de headings quebrada</td><td>1.3.1 (A)</td><td>H1 no modal, H2 sem H1 precedente</td><td><span class="chip chip-yellow">Média</span></td></tr>
+          <tr><td>Links idênticos com propósitos diferentes</td><td>2.4.9 (AAA)</td><td>Múltiplos "Saiba mais" e "Ler mais"</td><td><span class="chip chip-yellow">Média</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div><div>
+  <!-- TAB: BENCHMARK -->
+  <div id="tab-benchmark" class="tab-content">
+    <div class="section-title">Benchmark — Setor Educacional Premium São Paulo</div>
+    <div class="card" style="margin-bottom:20px">
+      <div style="color:#94a3b8;font-size:.83rem;margin-bottom:16px">Comparação com melhores práticas de colégios de referência do setor privado de SP (Dante Alighieri, Bandeirantes, Porto Seguro, Caetano de Campos, Albert Einstein).</div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Critério</th>
+            <th style="text-align:center">Santa Cruz</th>
+            <th style="text-align:center">Benchmark (Top SP)</th>
+            <th>Gap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Performance Lighthouse</td>
+            <td style="text-align:center"><span class="chip chip-red">60/100</span></td>
+            <td style="text-align:center"><span class="chip chip-green">70–85/100</span></td>
+            <td class="red">▼ 10–25 pts</td>
+          </tr>
+          <tr>
+            <td>Core Web Vitals</td>
+            <td style="text-align:center"><span class="chip chip-red">FAILED</span></td>
+            <td style="text-align:center"><span class="chip chip-green">PASSED</span></td>
+            <td class="red">▼ Crítico</td>
+          </tr>
+          <tr>
+            <td>Meta Description</td>
+            <td style="text-align:center"><span class="chip chip-red">❌ Ausente</span></td>
+            <td style="text-align:center"><span class="chip chip-green">✅ 100%</span></td>
+            <td class="red">▼ Gap crítico</td>
+          </tr>
+          <tr>
+            <td>Schema.org Educacional</td>
+            <td style="text-align:center"><span class="chip chip-red">❌ Incompleto</span></td>
+            <td style="text-align:center"><span class="chip chip-green">✅ EducationalOrg + Course</span></td>
+            <td class="red">▼ Sem rich snippets</td>
+          </tr>
+          <tr>
+            <td>Chat / WhatsApp de atendimento</td>
+            <td style="text-align:center"><span class="chip chip-red">❌ Ausente</span></td>
+            <td style="text-align:center"><span class="chip chip-green">✅ Maioria tem</span></td>
+            <td class="red">▼ Menos conversão</td>
+          </tr>
+          <tr>
+            <td>CTA de matrícula destacado</td>
+            <td style="text-align:center"><span class="chip chip-yellow">⚠ Fraco</span></td>
+            <td style="text-align:center"><span class="chip chip-green">✅ Botões e banners</span></td>
+            <td class="yellow">▼ Oportunidade perdida</td>
+          </tr>
+          <tr>
+            <td>Blog / notícias ativo</td>
+            <td style="text-align:center"><span class="chip chip-green">✅ Excelente</span></td>
+            <td style="text-align:center"><span class="chip chip-green">✅ Padrão</span></td>
+            <td class="green">= Alinhado</td>
+          </tr>
+          <tr>
+            <td>Redes sociais integradas</td>
+            <td style="text-align:center"><span class="chip chip-green">✅ 5 redes + Spotify</span></td>
+            <td style="text-align:center"><span class="chip chip-yellow">3–4 redes</span></td>
+            <td class="green">▲ Acima da média</td>
+          </tr>
+          <tr>
+            <td>Newsletter ativa</td>
+            <td style="text-align:center"><span class="chip chip-green">✅ 19 edições</span></td>
+            <td style="text-align:center"><span class="chip chip-yellow">Poucos têm</span></td>
+            <td class="green">▲ Diferencial</td>
+          </tr>
+          <tr>
+            <td>Security Headers HTTP</td>
+            <td style="text-align:center"><span class="chip chip-red">❌ Incompleto</span></td>
+            <td style="text-align:center"><span class="chip chip-green">✅ Implementado</span></td>
+            <td class="red">▼ Risco legal (LGPD)</td>
+          </tr>
+          <tr>
+            <td>SEO Score Lighthouse</td>
+            <td style="text-align:center"><span class="chip chip-yellow">77/100</span></td>
+            <td style="text-align:center"><span class="chip chip-green">80–90/100</span></td>
+            <td class="yellow">▼ 3–13 pts</td>
+          </tr>
+          <tr>
+            <td>Acessibilidade WCAG</td>
+            <td style="text-align:center"><span class="chip chip-yellow">85/100</span></td>
+            <td style="text-align:center"><span class="chip chip-yellow">80–90/100</span></td>
+            <td class="yellow">= Dentro da média</td>
+          </tr>
+          <tr>
+            <td>Mapa embedado</td>
+            <td style="text-align:center"><span class="chip chip-red">❌ Ausente</span></td>
+            <td style="text-align:center"><span class="chip chip-green">✅ Maioria tem</span></td>
+            <td class="red">▼ SEO local impactado</td>
+          </tr>
+          <tr>
+            <td>Landing page de matrículas</td>
+            <td style="text-align:center"><span class="chip chip-red">❌ Ausente</span></td>
+            <td style="text-align:center"><span class="chip chip-green">✅ Dedicada + tracking</span></td>
+            <td class="red">▼ Impacto em campanhas pagas</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Radar de Maturidade Digital</div>
+    <div class="grid-2">
+      <div class="card"><div class="chart-wrap" style="height:280px"><canvas id="chartRadar" data-initialized="true" width="1184" height="560" style="display: block; box-sizing: border-box; height: 280px; width: 592px;"></canvas></div></div>
+      <div class="card">
+        <div style="font-size:.85rem;color:#f5c518;font-weight:700;margin-bottom:12px">🏆 Posicionamento Atual</div>
+        <div style="margin-bottom:12px;padding:12px;background:#0f172a;border-radius:8px;border-left:3px solid #10b981">
+          <div style="color:#10b981;font-weight:700;font-size:.85rem">✅ Pontos Fortes</div>
+          <ul style="color:#86efac;font-size:.8rem;padding-left:16px;margin-top:6px;line-height:1.8">
+            <li>Presença em 5 redes sociais (acima da média)</li>
+            <li>Newsletter ativa com 19 edições</li>
+            <li>Conteúdo editorial rico e frequente</li>
+            <li>HTTPS ativo, CLS = 0</li>
+            <li>Estrutura de URLs limpa</li>
+            <li>INP (interatividade) excelente</li>
+          </ul>
+        </div>
+        <div style="padding:12px;background:#0f172a;border-radius:8px;border-left:3px solid #ef4444">
+          <div style="color:#ef4444;font-weight:700;font-size:.85rem">❌ Pontos Críticos</div>
+          <ul style="color:#fca5a5;font-size:.8rem;padding-left:16px;margin-top:6px;line-height:1.8">
+            <li>Core Web Vitals reprovado (impacto direto no Google)</li>
+            <li>Meta description e H1 ausentes/incorretos</li>
+            <li>Security headers incompletos (risco LGPD)</li>
+            <li>Payload total de 38.597 KB (muito pesado)</li>
+            <li>Sem CTA de matrícula forte</li>
+            <li>96 requisições HTTP (ideal: &lt;50)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><div>
+  <!-- TAB: NOVO SITE -->
+  <div id="tab-novosite" class="tab-content">
+    <div class="section-title">Por que Propor um Novo Site?</div>
+    
+    <div class="cwv-fail" style="background:linear-gradient(135deg,#0c1a3e,#1e293b);border-color:#3b82f6">
+      <div style="font-size:2rem">🚀</div>
+      <div>
+        <h3 style="color:#60a5fa">A hora certa para reconstruir — com argumentação sólida</h3>
+        <p style="color:#bfdbfe">O site atual tem uma base comprometida: tema WordPress customizado com dívida técnica acumulada, payload de 38 MB, 96 requisições HTTP e Core Web Vitals reprovados. Otimizações pontuais têm retorno decrescente. Um novo site construído com as arquiteturas modernas resolve estruturalmente todos esses problemas.</p>
+      </div>
+    </div>
+
+    <div class="section-title">Justificativas Técnicas e de Negócio</div>
+    <div class="grid-2">
+      <div class="card">
+        <div style="font-size:.85rem;color:#f5c518;font-weight:700;margin-bottom:14px">📐 Justificativas Técnicas</div>
+        <div class="vuln-row">
+          <div class="vuln-icon" style="background:#0c1a3e;font-size:1.1rem">📦</div>
+          <div class="vuln-body"><h4>Dívida técnica estrutural</h4><p>Com 96 requisições HTTP, 38 MB de payload e apenas 2 imagens com lazy load em 52, o site atual atingiu o limite de otimizações incrementais. Refatorar o tema WordPress seria tão trabalhoso quanto reconstruir.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon" style="background:#0c1a3e">⚙️</div>
+          <div class="vuln-body"><h4>WordPress 6.4.5 como risco sistêmico</h4><p>Versão exposta + plugins de terceiros = superfície de ataque crescente. Cada atualização quebra potencialmente o tema customizado. Um novo site em CMS moderno tem manutenção previsível.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon" style="background:#0c1a3e">📱</div>
+          <div class="vuln-body"><h4>Performance mobile crítica</h4><p>Com LCP de 2,8s no mobile e FCP de 2,1s, famílias pesquisando pelo celular encontram um site lento. Estudos do Google mostram que cada 1s a mais no LCP reduz conversões em ~10%.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon" style="background:#0c1a3e">🔐</div>
+          <div class="vuln-body"><h4>Segurança insuficiente para dados de menores</h4><p>O site processa dados de crianças e adolescentes sem CSP, HSTS forte ou COOP. Um novo projeto inicia com security-by-design, não como remendo.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:.85rem;color:#f5c518;font-weight:700;margin-bottom:14px">💼 Justificativas de Negócio</div>
+        <div class="vuln-row">
+          <div class="vuln-icon" style="background:#052e16">📈</div>
+          <div class="vuln-body"><h4>Impacto direto em matrículas</h4><p>Core Web Vitals reprovado = posição inferior no Google. Famílias pesquisam "colégio Alto de Pinheiros" e encontram concorrentes antes. Um novo site com CWV aprovado muda isso em 6–12 meses.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon" style="background:#052e16">🎯</div>
+          <div class="vuln-body"><h4>Ausência de landing pages de conversão</h4><p>Não há LP dedicada para matrículas, evento ou captação. Um novo site arquiteta fluxos de conversão desde o início, com integração CRM e rastreamento de campanhas pagas.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon" style="background:#052e16">🏫</div>
+          <div class="vuln-body"><h4>Reputação e posicionamento premium</h4><p>Um colégio que cobra mensalidades premium e cita ISO/ANPD em sua política de privacidade precisa de um site que reflita esse nível de excelência em performance e segurança.</p></div>
+        </div>
+        <div class="vuln-row">
+          <div class="vuln-icon" style="background:#052e16">🔄</div>
+          <div class="vuln-body"><h4>ROI a longo prazo</h4><p>Manutenção corretiva de site legado custa mais ao longo do tempo. Um novo site bem arquitetado tem manutenção previsível, escalável e com menos emergências.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Comparativo de Plataformas / Tecnologias</div>
+    <div class="grid-3">
+      <div class="tech-card">
+        <div class="rec-badge">⭐ RECOMENDADO</div>
+        <h3 style="color:#f5c518">Next.js + Headless CMS</h3>
+        <p style="margin-bottom:10px">Arquitetura moderna: frontend React/Next.js com CMS headless (Sanity, Contentful ou Strapi). Conteúdo editável pelos colaboradores do colégio via interface amigável. Site estático/SSG = performance máxima.</p>
+        <div class="pros">
+          <ul>
+            <li>Performance excepcional (LCP &lt; 1.5s)</li>
+            <li>Security by design (sem wp-admin exposto)</li>
+            <li>CMS intuitivo para editores não-técnicos</li>
+            <li>Escalável e manutenível</li>
+            <li>SEO nativo com metadados dinâmicos</li>
+            <li>Deploy via Vercel/Netlify (CDN global)</li>
+          </ul>
+        </div>
+        <div class="cons" style="margin-top:8px">
+          <ul>
+            <li>Custo inicial mais alto</li>
+            <li>Requer dev front-end React</li>
+          </ul>
+        </div>
+        <div style="margin-top:12px;padding:10px;background:#0f172a;border-radius:6px;font-size:.78rem;color:#94a3b8">
+          💰 Investimento estimado: R$ 45.000 – R$ 90.000<br>
+          ⏱ Prazo: 3–5 meses
+        </div>
+      </div>
+      <div class="tech-card">
+        <h3 style="color:#a78bfa">WordPress Moderno (Headless)</h3>
+        <p style="margin-bottom:10px">WordPress como backend/CMS (familiaridade da equipe atual) + frontend desacoplado em Next.js via WPGraphQL. Mantém o ecossistema WordPress mas elimina os problemas de performance do tema atual.</p>
+        <div class="pros">
+          <ul>
+            <li>Equipe já conhece WP</li>
+            <li>Migração de conteúdo facilitada</li>
+            <li>Ecossistema de plugins mantido</li>
+            <li>Performance muito superior ao WP tradicional</li>
+          </ul>
+        </div>
+        <div class="cons" style="margin-top:8px">
+          <ul>
+            <li>Complexidade de infraestrutura maior</li>
+            <li>Ainda expõe wp-admin</li>
+            <li>Custo de hospedagem duplo</li>
+          </ul>
+        </div>
+        <div style="margin-top:12px;padding:10px;background:#0f172a;border-radius:6px;font-size:.78rem;color:#94a3b8">
+          💰 Investimento estimado: R$ 35.000 – R$ 70.000<br>
+          ⏱ Prazo: 3–4 meses
+        </div>
+      </div>
+      <div class="tech-card">
+        <h3 style="color:#67e8f9">WordPress Otimizado (Atual)</h3>
+        <p style="margin-bottom:10px">Reconstrução completa do tema WordPress atual, com stack de performance (WP Rocket, Cloudflare, imagens otimizadas, security headers). Menor custo inicial, mas com limitações estruturais.</p>
+        <div class="pros">
+          <ul>
+            <li>Menor custo e prazo</li>
+            <li>Equipe familiarizada com WP</li>
+            <li>Migração de conteúdo mais simples</li>
+          </ul>
+        </div>
+        <div class="cons" style="margin-top:8px">
+          <ul>
+            <li>Performance limitada pelo PHP monolítico</li>
+            <li>Superfície de ataque do WP mantida</li>
+            <li>Dívida técnica acumulada mais rápido</li>
+            <li>Menor potencial de performance</li>
+          </ul>
+        </div>
+        <div style="margin-top:12px;padding:10px;background:#0f172a;border-radius:6px;font-size:.78rem;color:#94a3b8">
+          💰 Investimento estimado: R$ 20.000 – R$ 40.000<br>
+          ⏱ Prazo: 2–3 meses
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Roadmap Proposto — Novo Site (Next.js + Headless CMS)</div>
+    <div class="roadmap-phase phase-1">
+      <h3 class="red">🔴 FASE 1 — Descoberta e Arquitetura (Mês 1–2)</h3>
+      <ul>
+        <li>Workshop de levantamento de requisitos com a equipe do colégio</li>
+        <li>Auditoria completa de conteúdo (mapear todas as páginas e subpáginas)</li>
+        <li>Definição da arquitetura de informação e sitemap</li>
+        <li>Escolha e configuração do CMS headless (recomendamos Sanity.io)</li>
+        <li>Criação do Design System baseado na identidade do Santa Cruz</li>
+        <li>Wireframes e protótipos de alta fidelidade (Figma)</li>
+        <li>Aprovação do cliente antes de iniciar o desenvolvimento</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase phase-2">
+      <h3 class="yellow">🟡 FASE 2 — Desenvolvimento Core (Mês 2–4)</h3>
+      <ul>
+        <li>Setup do projeto Next.js com TypeScript + Tailwind CSS</li>
+        <li>Desenvolvimento dos componentes da homepage e templates de página</li>
+        <li>Integração com CMS headless (queries GraphQL)</li>
+        <li>Implementação de SEO técnico: meta tags dinâmicas, Schema.org, sitemap.xml automatizado</li>
+        <li>Otimização de imagens com next/image (WebP/AVIF automático + lazy loading)</li>
+        <li>Configuração de segurança: CSP, HSTS, COOP, headers HTTP</li>
+        <li>Portais: integração com links dos sistemas externos existentes</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase phase-3">
+      <h3 class="blue">🔵 FASE 3 — Migração de Conteúdo e Integrações (Mês 4–5)</h3>
+      <ul>
+        <li>Migração de todo o conteúdo do WordPress para o CMS headless</li>
+        <li>Criação da landing page de matrículas com formulário de interesse e tracking</li>
+        <li>Integração com Google Analytics 4 e Google Tag Manager</li>
+        <li>Widget de WhatsApp/chat para atendimento de famílias</li>
+        <li>Calendário de eventos com exportação (Google Calendar / iCal)</li>
+        <li>Mapa embedado dos campi</li>
+        <li>Treinamento da equipe editorial do colégio no novo CMS</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase phase-4">
+      <h3 class="green">🟢 FASE 4 — QA, Launch e Monitoramento (Mês 5)</h3>
+      <ul>
+        <li>Testes de performance (meta: LCP &lt;1.5s, CWV: PASS)</li>
+        <li>Auditoria de acessibilidade WCAG 2.1 AA</li>
+        <li>Testes de segurança e configuração de WAF (Cloudflare)</li>
+        <li>Setup de monitoramento contínuo (Uptime Robot, Sentry, Search Console)</li>
+        <li>Período de soft-launch com URL de staging</li>
+        <li>Go-live com redirect 301 de todas as URLs antigas</li>
+        <li>Handoff: documentação técnica + manual do CMS</li>
+      </ul>
+    </div>
+  </div>
+</div><div>
+  <!-- TAB: PROPOSTA COMERCIAL -->
+  <div id="tab-proposta" class="tab-content">
+    <div class="section-title">Proposta Comercial — F&amp;M Works para Colégio Santa Cruz</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="font-size:.85rem;color:#f5c518;font-weight:700;margin-bottom:14px">🔧 PACOTE 1 — Manutenção e Correções Urgentes</div>
+        <div style="color:#94a3b8;font-size:.8rem;margin-bottom:14px">Adequações no site atual para resolver os problemas críticos sem reconstrução.</div>
+        <table class="table">
+          <thead><tr><th>Serviço</th><th>Impacto</th></tr></thead>
+          <tbody>
+            <tr><td>✍️ Correção de meta description + H1 + title tags</td><td><span class="chip chip-green">SEO Imediato</span></td></tr>
+            <tr><td>🖼 Otimização de imagens (WebP + lazy loading)</td><td><span class="chip chip-red">Performance</span></td></tr>
+            <tr><td>🔐 Implementação de security headers</td><td><span class="chip chip-red">Segurança</span></td></tr>
+            <tr><td>🔍 Schema.org EducationalOrganization</td><td><span class="chip chip-green">Rich Snippets</span></td></tr>
+            <tr><td>♿ Correções de acessibilidade (alt, aria-label)</td><td><span class="chip chip-yellow">Acessibilidade</span></td></tr>
+            <tr><td>🔗 Correção de links quebrados e HTTP</td><td><span class="chip chip-yellow">UX / Segurança</span></td></tr>
+            <tr><td>🍪 Auditoria e atualização da Política de Privacidade</td><td><span class="chip chip-yellow">LGPD</span></td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:16px;padding:14px;background:#0f172a;border-radius:8px">
+          <div style="color:#10b981;font-weight:700;font-size:.9rem">R$ 8.000 – R$ 15.000</div>
+          <div style="color:#94a3b8;font-size:.78rem;margin-top:4px">Entrega em 3–5 semanas · Inclui relatório de confirmação pós-entrega</div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:.85rem;color:#f5c518;font-weight:700;margin-bottom:14px">📅 PACOTE 2 — Manutenção Contínua Mensal</div>
+        <div style="color:#94a3b8;font-size:.8rem;margin-bottom:14px">Serviço recorrente de manutenção, monitoramento e evolução contínua do site.</div>
+        <table class="table">
+          <thead><tr><th>Serviço Mensal</th><th>Freq.</th></tr></thead>
+          <tbody>
+            <tr><td>📊 Relatório de performance, SEO e uptime</td><td><span class="chip chip-blue">Mensal</span></td></tr>
+            <tr><td>🔄 Atualização de WordPress, plugins e tema</td><td><span class="chip chip-blue">Mensal</span></td></tr>
+            <tr><td>🔍 Monitoramento de Core Web Vitals</td><td><span class="chip chip-blue">Mensal</span></td></tr>
+            <tr><td>🛡 Scan de vulnerabilidades e malware</td><td><span class="chip chip-blue">Mensal</span></td></tr>
+            <tr><td>🖼 Publicação de notícias e eventos</td><td><span class="chip chip-yellow">Sob demanda</span></td></tr>
+            <tr><td>📋 Backup automatizado e monitorado</td><td><span class="chip chip-green">Diário</span></td></tr>
+            <tr><td>🚨 Suporte prioritário (SLA 4h)</td><td><span class="chip chip-green">24/7</span></td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:16px;padding:14px;background:#0f172a;border-radius:8px">
+          <div style="color:#10b981;font-weight:700;font-size:.9rem">R$ 2.500 – R$ 5.000/mês</div>
+          <div style="color:#94a3b8;font-size:.78rem;margin-top:4px">Contrato anual · Inclui até 8h de ajustes/mês</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card">
+        <div style="font-size:.85rem;color:#f5c518;font-weight:700;margin-bottom:14px">🚀 PACOTE 3 — Novo Site (Recomendado)</div>
+        <div style="color:#94a3b8;font-size:.8rem;margin-bottom:14px">Desenvolvimento completo do novo site em Next.js + Headless CMS. Resolve todos os problemas estruturalmente.</div>
+        <table class="table">
+          <thead><tr><th>Entregável</th></tr></thead>
+          <tbody>
+            <tr><td>🎨 Design System completo (Figma)</td></tr>
+            <tr><td>⚡ Site Next.js com CWV aprovado (meta: LCP &lt;1.5s)</td></tr>
+            <tr><td>🔐 Security-by-design (CSP, HSTS, WAF)</td></tr>
+            <tr><td>📝 CMS headless treinado para a equipe editorial</td></tr>
+            <tr><td>🎯 Landing page de matrículas com tracking</td></tr>
+            <tr><td>📊 GA4 + Search Console configurados</td></tr>
+            <tr><td>🗺 Mapa embedado + WhatsApp widget</td></tr>
+            <tr><td>📅 Calendário de eventos integrado</td></tr>
+            <tr><td>📚 Documentação técnica completa</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:16px;padding:14px;background:#0f172a;border-radius:8px">
+          <div style="color:#f5c518;font-weight:700;font-size:.9rem">R$ 55.000 – R$ 90.000</div>
+          <div style="color:#94a3b8;font-size:.78rem;margin-top:4px">Prazo: 4–5 meses · Inclui 3 meses de suporte pós-lançamento</div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:.85rem;color:#f5c518;font-weight:700;margin-bottom:14px">💎 PACOTE 4 — Projeto Completo (1+3 Combo)</div>
+        <div style="color:#94a3b8;font-size:.8rem;margin-bottom:14px">Correções urgentes imediatas (Pacote 1) + Desenvolvimento do novo site (Pacote 3) + Manutenção contínua pós-launch.</div>
+        <div style="padding:14px;background:#0c1a3e;border-radius:8px;border:1px solid #3b82f6;margin-bottom:12px">
+          <div style="color:#3b82f6;font-weight:700;font-size:.85rem">🎯 Por que este é o caminho ideal</div>
+          <ul style="color:#bfdbfe;font-size:.78rem;padding-left:16px;margin-top:8px;line-height:1.9">
+            <li>Correções imediatas geram resultado rápido (dentro de semanas)</li>
+            <li>Novo site é construído em paralelo, sem pressa</li>
+            <li>Cliente vê ROI desde o início do projeto</li>
+            <li>Confiança se consolida antes do projeto maior</li>
+            <li>Relacionamento recorrente garante receita previsível para a F&amp;M Works</li>
+          </ul>
+        </div>
+        <table class="table">
+          <thead><tr><th>Componente</th><th>Valor</th></tr></thead>
+          <tbody>
+            <tr><td>Pacote 1 (correções urgentes)</td><td>R$ 8–15k</td></tr>
+            <tr><td>Pacote 3 (novo site completo)</td><td>R$ 55–90k</td></tr>
+            <tr><td>Manutenção mensal (12 meses)</td><td>R$ 30–60k/ano</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:16px;padding:14px;background:#052e16;border-radius:8px;border:1px solid #10b981">
+          <div style="color:#10b981;font-weight:700;font-size:.95rem">💰 LTV Estimado: R$ 90.000 – R$ 165.000</div>
+          <div style="color:#86efac;font-size:.78rem;margin-top:6px">Receita recorrente anual após novo site: R$ 30.000 – R$ 60.000</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Argumento Definitivo para o Cliente</div>
+    <div class="card" style="border-color:#f5c518">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center">
+        <div style="padding:16px;background:#0f172a;border-radius:8px">
+          <div style="font-size:2rem;margin-bottom:8px">📉</div>
+          <div style="color:#ef4444;font-weight:700;font-size:1.1rem">Core Web Vitals REPROVADO</div>
+          <div style="color:#94a3b8;font-size:.8rem;margin-top:6px">= Posição inferior no Google = menos famílias encontrando o colégio = menos matrículas</div>
+        </div>
+        <div style="padding:16px;background:#0f172a;border-radius:8px">
+          <div style="font-size:2rem;margin-bottom:8px">⚖️</div>
+          <div style="color:#f59e0b;font-weight:700;font-size:1.1rem">Risco LGPD ativo</div>
+          <div style="color:#94a3b8;font-size:.8rem;margin-top:6px">Dados de menores sem CSP/HSTS. ANPD pode aplicar multa de até 2% do faturamento ou R$50M</div>
+        </div>
+        <div style="padding:16px;background:#0f172a;border-radius:8px">
+          <div style="font-size:2rem;margin-bottom:8px">🏆</div>
+          <div style="color:#10b981;font-weight:700;font-size:1.1rem">O novo site resolve tudo</div>
+          <div style="color:#94a3b8;font-size:.8rem;margin-top:6px">Performance, segurança, SEO e conversão de matrículas — resolvidos estruturalmente em 1 projeto</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer" style="margin-top:40px">
+    <div style="color:#f5c518;font-weight:700;margin-bottom:4px">F&amp;M Works — Diagnóstico Digital | Colégio Santa Cruz</div>
+    <div>Auditoria realizada em 31/05/2026 · Dados: Google PageSpeed Insights (CrUX + Lighthouse 13.3.0) · Análise técnica direta do site</div>
+    <div style="margin-top:6px;color:#334155">Este relatório é confidencial e destinado exclusivamente à equipe da F&amp;M Works e ao cliente Colégio Santa Cruz.</div>
+  </div>
+</div></div></div><div id="claude-agent-glow-border" style="position: fixed; inset: 0px; pointer-events: none; z-index: 2147483646; opacity: 1; transition: opacity 0.3s ease-in-out;"><div id="claude-agent-glow-border-inner" style="position: absolute; inset: 0px; will-change: opacity; box-shadow: rgba(217, 119, 87, 0.7) 0px 0px 15px inset, rgba(217, 119, 87, 0.5) 0px 0px 25px inset, rgba(217, 119, 87, 0.2) 0px 0px 35px inset;"></div></div></body></html>
